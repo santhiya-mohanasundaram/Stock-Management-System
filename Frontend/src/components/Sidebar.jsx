@@ -1,48 +1,7 @@
 import { NavLink } from 'react-router-dom';
-import {
-  AlertTriangle,
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  BarChart3,
-  ChevronLeft,
-  ChevronRight,
-  LayoutDashboard,
-  LogOut,
-  Package,
-  ShoppingCart,
-  Tags,
-  Truck,
-  X
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, LogOut, X } from 'lucide-react';
 import BrandMark from './BrandMark';
-
-const sections = [
-  {
-    label: 'Workspace',
-    links: [{ to: '/dashboard', title: 'Dashboard', icon: LayoutDashboard }]
-  },
-  {
-    label: 'Inventory',
-    links: [
-      { to: '/products', title: 'Products', icon: Package },
-      { to: '/categories', title: 'Categories', icon: Tags },
-      { to: '/suppliers', title: 'Suppliers', icon: Truck },
-      { to: '/low-stock', title: 'Low Stock Alerts', icon: AlertTriangle, badge: 'lowStock' }
-    ]
-  },
-  {
-    label: 'Operations',
-    links: [
-      { to: '/purchase-orders', title: 'Purchase Orders', icon: ShoppingCart },
-      { to: '/stock-inward', title: 'Stock Inward', icon: ArrowDownToLine },
-      { to: '/stock-outward', title: 'Stock Outward', icon: ArrowUpFromLine }
-    ]
-  },
-  {
-    label: 'Insights',
-    links: [{ to: '/reports', title: 'Purchase Reports', icon: BarChart3 }]
-  }
-];
+import { NAV_SECTIONS, ROUTES } from '../constants/navigation';
 
 export default function Sidebar({
   collapsed,
@@ -61,7 +20,7 @@ export default function Sidebar({
       />
       <aside className={`sp-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
         <div className="sp-sidebar-top">
-          <NavLink to="/dashboard" className="sp-brand" onClick={onCloseMobile}>
+          <NavLink to={ROUTES.DASHBOARD} className="sp-brand" onClick={onCloseMobile}>
             <span className="sp-brand-icon">
               <BrandMark size={22} />
             </span>
@@ -96,7 +55,7 @@ export default function Sidebar({
         </div>
 
         <nav className="sp-nav" aria-label="Sidebar Navigation">
-          {sections.map((section) => (
+          {NAV_SECTIONS.map((section) => (
             <div key={section.label}>
               <div className="sp-nav-group-title">{collapsed ? '•••' : section.label}</div>
               {section.links.map((link) => {

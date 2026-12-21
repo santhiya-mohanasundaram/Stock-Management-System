@@ -11,18 +11,7 @@ import {
   Search,
   ShoppingCart
 } from 'lucide-react';
-
-const pageMeta = {
-  '/dashboard': { title: 'Dashboard', sub: 'Live inventory analytics & health overview' },
-  '/products': { title: 'Products', sub: 'Manage SKUs, pricing, and stock thresholds' },
-  '/categories': { title: 'Categories', sub: 'Organize catalog into structured groups' },
-  '/suppliers': { title: 'Suppliers', sub: 'Vendor directory and contact records' },
-  '/purchase-orders': { title: 'Purchase Orders', sub: 'Create, approve, and receive supplier POs' },
-  '/stock-inward': { title: 'Stock Inward', sub: 'Log incoming shipments and boost inventory' },
-  '/stock-outward': { title: 'Stock Outward', sub: 'Issue stock with zero-negative protection' },
-  '/low-stock': { title: 'Low Stock Alerts', sub: 'Actionable reorder warnings and PO shortcuts' },
-  '/reports': { title: 'Purchase Reports', sub: 'Date-filtered spend insights & CSV export' }
-};
+import { PAGE_META } from '../constants/navigation';
 
 export default function Topbar({
   onOpenMobile,
@@ -35,7 +24,7 @@ export default function Topbar({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const meta = pageMeta[location.pathname] || { title: 'StockPilot', sub: 'Smart Stock Management' };
+  const meta = PAGE_META[location.pathname] || { title: 'StockPilot', sub: 'Smart Stock Management' };
 
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
