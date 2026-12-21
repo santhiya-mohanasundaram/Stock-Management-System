@@ -132,12 +132,9 @@ npm run build
 npm run preview
 ```
 
-## 10. Demo Login
 
-- **Email:** `admin@gmail.com`
-- **Password:** `admin123`
 
-## 11. Screenshots
+## 10. Screenshots
 
 Add application screenshots inside a `docs/screenshots/` folder after running the app locally:
 
@@ -147,36 +144,8 @@ Add application screenshots inside a `docs/screenshots/` folder after running th
 - Purchase Orders
 - Purchase Reports & CSV Export
 
-## 12. Git Workflow
 
-All features are developed across 20 dedicated feature branches branched from `main`, each containing one meaningful commit and targeting `main` via its own Pull Request.
-
-## 13. Branch and PR Contribution Summary
-
-| # | Branch | PR Title |
-| - | --- | --- |
-| 01 | `feature/project-setup` | PR 01 - Initialize React Frontend Project |
-| 02 | `feature/global-design` | PR 02 - Implement Global UI Design System |
-| 03 | `feature/admin-login` | PR 03 - Add Admin Login Interface |
-| 04 | `feature/sidebar-navigation` | PR 04 - Add Responsive Sidebar Navigation |
-| 05 | `feature/header-layout` | PR 05 - Add Dashboard Header and Layout |
-| 06 | `feature/dashboard-statistics` | PR 06 - Add Dashboard Statistics Cards |
-| 07 | `feature/dashboard-charts` | PR 07 - Implement Dashboard Analytics Charts |
-| 08 | `feature/product-management` | PR 08 - Add Product Management Module |
-| 09 | `feature/category-management` | PR 09 - Add Category Management Module |
-| 10 | `feature/supplier-management` | PR 10 - Add Supplier Management Module |
-| 11 | `feature/purchase-orders` | PR 11 - Add Purchase Order Module |
-| 12 | `feature/stock-inward` | PR 12 - Add Stock Inward Module |
-| 13 | `feature/stock-outward` | PR 13 - Add Stock Outward Module |
-| 14 | `feature/low-stock-alerts` | PR 14 - Add Low Stock Alerts Module |
-| 15 | `feature/purchase-reports` | PR 15 - Add Purchase Reports Module |
-| 16 | `feature/local-storage` | PR 16 - Add Local Storage Data Persistence |
-| 17 | `feature-search-filters` | PR 17 - Improve Search and Filtering |
-| 18 | `feature-validation-toasts` | PR 18 - Add Form Validation and Toast Notifications |
-| 19 | `feature-responsive-polish` | PR 19 - Improve Responsive UI Across Modules |
-| 20 | `feature-documentation-final` | PR 20 - Add Project Documentation and Final Improvements |
-
-## 14. Future Enhancements
+## 11. Future Enhancements
 
 - Connect frontend services to a REST API backend (Axios-ready architecture).
 - Multi-warehouse stock transfers and batch/expiry tracking.
