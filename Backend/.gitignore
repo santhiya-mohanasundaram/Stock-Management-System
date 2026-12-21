@@ -1,0 +1,74 @@
+# Compiled / Build Output
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Maven Wrapper / Local Maven
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Environment Variables & Secrets (NEVER commit these)
+.env
+.env.*
+*.env
+*.secret
+*.secrets
+secrets/
+credentials.json
+
+# Local Spring Boot Profiles (may contain DB passwords / JWT secrets)
+src/main/resources/application-local.properties
+src/main/resources/application-local.yml
+src/main/resources/application-dev.properties
+src/main/resources/application-dev.yml
+src/main/resources/application-prod.properties
+src/main/resources/application-prod.yml
+src/main/resources/application-secret.properties
+src/main/resources/application-secret.yml
+
+# Keys & Certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Logs
+logs/
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDE / Editor Files
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.springBeans
+.sts4-cache/
+nbproject/
+nbbuild/
+nbdist/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
