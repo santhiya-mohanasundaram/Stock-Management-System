@@ -18,6 +18,7 @@ export default function Products({ products, setProducts, categories, notify }) 
   const [search, setSearch] = useState('');
   const [catFilter, setCatFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('default');
   const [mode, setMode] = useState(null);
   const [active, setActive] = useState(null);
   const [form, setForm] = useState(blank);
@@ -25,7 +26,7 @@ export default function Products({ products, setProducts, categories, notify }) 
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return products.filter((p) => {
+    const list = products.filter((p) => {
       const hit =
         !q ||
         p.name.toLowerCase().includes(q) ||
@@ -35,7 +36,14 @@ export default function Products({ products, setProducts, categories, notify }) 
       const stOk = statusFilter === 'All' || getStockMeta(p.quantity, p.minStockLevel).key === statusFilter;
       return hit && catOk && stOk;
     });
-  }, [products, search, catFilter, statusFilter]);
+    if (sortBy === 'name-asc') return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortBy === 'name-desc') return [...list].sort((a, b) => b.name.localeCompare(a.name));
+    if (sortBy === 'price-asc') return [...list].sort((a, b) => Number(a.unitPrice) - Number(b.unitPrice));
+    if (sortBy === 'price-desc') return [...list].sort((a, b) => Number(b.unitPrice) - Number(a.unitPrice));
+    if (sortBy === 'qty-asc') return [...list].sort((a, b) => Number(a.quantity) - Number(b.quantity));
+    if (sortBy === 'qty-desc') return [...list].sort((a, b) => Number(b.quantity) - Number(a.quantity));
+    return list;
+  }, [products, search, catFilter, statusFilter, sortBy]);
 
   const close = () => {
     setMode(null);
@@ -204,11 +212,20 @@ export default function Products({ products, setProducts, categories, notify }) 
                   <option key={c.id} value={c.name}>{c.name}</option>
                 ))}
               </select>
-              <select className="ctrl-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+              <select className="ctrl-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="Filter by stock status">
                 <option value="All">All Statuses</option>
                 <option value="in">In Stock</option>
                 <option value="low">Low Stock</option>
                 <option value="out">Out of Stock</option>
+              </select>
+              <select className="ctrl-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)} aria-label="Sort products">
+                <option value="default">Sort: Default</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="qty-asc">Stock: Low to High</option>
+                <option value="qty-desc">Stock: High to Low</option>
               </select>
             </div>
           </div>
