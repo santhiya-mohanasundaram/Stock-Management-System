@@ -1,4 +1,4 @@
-﻿package com.stockpilot.validation;
+package com.stockpilot.validation;
 
 /**
  * Reusable validation patterns and error messages for StockPilot API requests.
