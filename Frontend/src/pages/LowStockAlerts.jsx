@@ -89,11 +89,16 @@ export default function LowStockAlerts({ products, lowStockItems }) {
                 <Search size={15} />
                 <input type="text" placeholder="Search low stock items..." value={search} onChange={(e) => setSearch(e.target.value)} />
               </div>
-              <select className="ctrl-select" value={type} onChange={(e) => setType(e.target.value)}>
+              <select className="ctrl-select" aria-label="Filter alert severity" value={type} onChange={(e) => setType(e.target.value)}>
                 <option value="All">All Alerts</option>
                 <option value="out">Out of Stock</option>
                 <option value="low">Low Stock</option>
               </select>
+              {(search || type !== 'All') && (
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setSearch(''); setType('All'); }}>
+                  Reset Filters
+                </button>
+              )}
             </div>
           </div>
         </div>

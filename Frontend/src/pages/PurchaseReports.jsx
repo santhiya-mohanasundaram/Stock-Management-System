@@ -199,8 +199,14 @@ export default function PurchaseReports({ purchaseOrders, notify }) {
       <div className="sp-card">
         <div className="sp-card-header">
           <h3 className="sp-card-title">{tab === 'product' ? 'Product-wise Purchase Table' : 'Supplier-wise Purchase Table'}</h3>
+          <span className="pill pill-blue">{(tab === 'product' ? byProduct : bySupplier).length} records</span>
         </div>
-        <DataTable columns={tab === 'product' ? prodCols : supCols} rows={tab === 'product' ? byProduct : bySupplier} />
+        <DataTable
+          columns={tab === 'product' ? prodCols : supCols}
+          rows={tab === 'product' ? byProduct : bySupplier}
+          emptyTitle="No purchase data in this date range"
+          emptyText="Clear or widen the date range filter to view procurement reports."
+        />
       </div>
     </div>
   );

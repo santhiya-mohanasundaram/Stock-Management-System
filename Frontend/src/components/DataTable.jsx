@@ -77,6 +77,7 @@ export default function DataTable({
               key={num}
               type="button"
               className={`pager-btn ${page === num ? 'active' : ''}`}
+              aria-current={page === num ? 'page' : undefined}
               onClick={() => setPage(num)}
             >
               {num}

@@ -271,20 +271,20 @@ export default function PurchaseOrders({
       label: 'Actions',
       render: (r) => (
         <div className="row-actions">
-          <button type="button" className="icon-action blue" title="View" onClick={() => { setActive(r); setMode('view'); }}><Eye size={15} /></button>
+          <button type="button" className="icon-action blue" title="View order" aria-label="View order" onClick={() => { setActive(r); setMode('view'); }}><Eye size={15} /></button>
           {(r.status === 'Pending' || r.status === 'Approved') && (
-            <button type="button" className="icon-action purple" title="Edit" onClick={() => openEdit(r)}><Pencil size={15} /></button>
+            <button type="button" className="icon-action purple" title="Edit order" aria-label="Edit order" onClick={() => openEdit(r)}><Pencil size={15} /></button>
           )}
           {r.status === 'Pending' && (
-            <button type="button" className="icon-action green" title="Approve" onClick={() => approveOrder(r)}><CheckCircle2 size={15} /></button>
+            <button type="button" className="icon-action green" title="Approve order" aria-label="Approve order" onClick={() => approveOrder(r)}><CheckCircle2 size={15} /></button>
           )}
           {(r.status === 'Pending' || r.status === 'Approved') && (
-            <button type="button" className="icon-action green" title="Receive Order" onClick={() => receiveOrder(r)}><PackageCheck size={15} /></button>
+            <button type="button" className="icon-action green" title="Receive order" aria-label="Receive order" onClick={() => receiveOrder(r)}><PackageCheck size={15} /></button>
           )}
           {(r.status === 'Pending' || r.status === 'Approved') && (
-            <button type="button" className="icon-action red" title="Cancel" onClick={() => cancelOrder(r)}><XCircle size={15} /></button>
+            <button type="button" className="icon-action red" title="Cancel order" aria-label="Cancel order" onClick={() => cancelOrder(r)}><XCircle size={15} /></button>
           )}
-          <button type="button" className="icon-action red" title="Delete" onClick={() => { setActive(r); setMode('delete'); }}><Trash2 size={15} /></button>
+          <button type="button" className="icon-action red" title="Delete order" aria-label="Delete order" onClick={() => { setActive(r); setMode('delete'); }}><Trash2 size={15} /></button>
         </div>
       )
     }

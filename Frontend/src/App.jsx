@@ -82,6 +82,7 @@ export default function App() {
               categories={store.categories}
               setCategories={store.setCategories}
               products={store.products}
+              setProducts={store.setProducts}
               notify={pushToast}
             />
           )}

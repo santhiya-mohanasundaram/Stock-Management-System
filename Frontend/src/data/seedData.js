@@ -4,7 +4,8 @@ export const seedCategories = [
   { id: 'CAT-003', name: 'Networking', description: 'Managed PoE switches, Wi-Fi 6E access points, and routers.' },
   { id: 'CAT-004', name: 'Accessories', description: 'Keyboards, mice, docks, webcams, and USB-C hubs.' },
   { id: 'CAT-005', name: 'Printing & Imaging', description: 'Laser printers, toner packs, scanners, and labels.' },
-  { id: 'CAT-006', name: 'Storage & Cloud', description: 'NVMe SSDs, NAS arrays, and encrypted backup drives.' }
+  { id: 'CAT-006', name: 'Storage & Cloud', description: 'NVMe SSDs, NAS arrays, and encrypted backup drives.' },
+  { id: 'CAT-007', name: 'Stationery', description: 'Notebooks, pens, printer paper reams, and office supplies.' }
 ];
 
 export const seedSuppliers = [
@@ -178,6 +179,26 @@ export const seedProducts = [
     quantity: 22,
     unitPrice: 115,
     minStockLevel: 8
+  },
+  {
+    id: 'PRD-013',
+    name: 'A4 Copy Paper Ream (500 Sheets)',
+    sku: 'SP-STN-8001',
+    category: 'Stationery',
+    description: '80 GSM bright white multipurpose office printing paper.',
+    quantity: 85,
+    unitPrice: 7.5,
+    minStockLevel: 20
+  },
+  {
+    id: 'PRD-014',
+    name: 'Premium Hardcover Grid Notebook',
+    sku: 'SP-STN-8002',
+    category: 'Stationery',
+    description: 'A5 dot-grid executive notebook with fountain-friendly paper.',
+    quantity: 8,
+    unitPrice: 14,
+    minStockLevel: 15
   }
 ];
 

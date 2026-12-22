@@ -4,7 +4,7 @@ import DataTable from '../components/DataTable';
 import Modal from '../components/Modal';
 import { nextCode } from '../utils/helpers';
 
-export default function Categories({ categories, setCategories, products, notify }) {
+export default function Categories({ categories, setCategories, products, setProducts, notify }) {
   const [search, setSearch] = useState('');
   const [mode, setMode] = useState(null);
   const [active, setActive] = useState(null);
@@ -54,14 +54,21 @@ export default function Categories({ categories, setCategories, products, notify
       setCategories((prev) => [...prev, created]);
       notify(`Category "${created.name}" created.`, 'success');
     } else if (active) {
+      const oldName = active.name;
+      const newName = form.name.trim();
       setCategories((prev) =>
         prev.map((c) =>
           c.id === active.id
-            ? { ...c, name: form.name.trim(), description: form.description.trim() }
+            ? { ...c, name: newName, description: form.description.trim() }
             : c
         )
       );
-      notify(`Category "${form.name.trim()}" updated.`, 'success');
+      if (oldName !== newName && setProducts) {
+        setProducts((prev) =>
+          prev.map((p) => (p.category === oldName ? { ...p, category: newName } : p))
+        );
+      }
+      notify(`Category "${newName}" updated.`, 'success');
     }
     close();
   };
@@ -76,9 +83,9 @@ export default function Categories({ categories, setCategories, products, notify
       label: 'Actions',
       render: (r) => (
         <div className="row-actions">
-          <button type="button" className="icon-action blue" onClick={() => { setActive(r); setMode('view'); }}><Eye size={15} /></button>
-          <button type="button" className="icon-action purple" onClick={() => { setActive(r); setForm({ name: r.name, description: r.description || '' }); setErrors({}); setMode('edit'); }}><Pencil size={15} /></button>
-          <button type="button" className="icon-action red" onClick={() => { setActive(r); setMode('delete'); }}><Trash2 size={15} /></button>
+          <button type="button" className="icon-action blue" title="View category" aria-label="View category" onClick={() => { setActive(r); setMode('view'); }}><Eye size={15} /></button>
+          <button type="button" className="icon-action purple" title="Edit category" aria-label="Edit category" onClick={() => { setActive(r); setForm({ name: r.name, description: r.description || '' }); setErrors({}); setMode('edit'); }}><Pencil size={15} /></button>
+          <button type="button" className="icon-action red" title="Delete category" aria-label="Delete category" onClick={() => { setActive(r); setMode('delete'); }}><Trash2 size={15} /></button>
         </div>
       )
     }
@@ -166,6 +173,11 @@ export default function Categories({ categories, setCategories, products, notify
       >
         <p style={{ color: 'var(--ink-700)' }}>
           Delete category <strong>{active?.name}</strong>?
+          {(counts[active?.name] || 0) > 0 && (
+            <span style={{ display: 'block', marginTop: 8, color: 'var(--amber-600)', fontSize: 13 }}>
+              Note: {counts[active.name]} product(s) currently belong to this category.
+            </span>
+          )}
         </p>
       </Modal>
     </div>

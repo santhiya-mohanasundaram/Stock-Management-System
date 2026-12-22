@@ -90,9 +90,9 @@ export default function Suppliers({ suppliers, setSuppliers, notify }) {
       label: 'Actions',
       render: (r) => (
         <div className="row-actions">
-          <button type="button" className="icon-action blue" onClick={() => { setActive(r); setMode('view'); }}><Eye size={15} /></button>
-          <button type="button" className="icon-action purple" onClick={() => { setActive(r); setForm({ ...r }); setErrors({}); setMode('edit'); }}><Pencil size={15} /></button>
-          <button type="button" className="icon-action red" onClick={() => { setActive(r); setMode('delete'); }}><Trash2 size={15} /></button>
+          <button type="button" className="icon-action blue" title="View supplier" aria-label="View supplier" onClick={() => { setActive(r); setMode('view'); }}><Eye size={15} /></button>
+          <button type="button" className="icon-action purple" title="Edit supplier" aria-label="Edit supplier" onClick={() => { setActive(r); setForm({ ...r }); setErrors({}); setMode('edit'); }}><Pencil size={15} /></button>
+          <button type="button" className="icon-action red" title="Delete supplier" aria-label="Delete supplier" onClick={() => { setActive(r); setMode('delete'); }}><Trash2 size={15} /></button>
         </div>
       )
     }
