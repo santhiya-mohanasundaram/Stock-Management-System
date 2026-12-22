@@ -130,12 +130,12 @@ export default function StockOutward({
             <div className="toolbar-left">
               <div className="table-search">
                 <Search size={15} />
-                <input type="text" placeholder="Search product, ID, or reason..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                <input type="text" placeholder="Search product, ID, or reason..." aria-label="Search stock outward records" value={search} onChange={(e) => setSearch(e.target.value)} />
               </div>
-              <input type="date" className="ctrl-date" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} />
-              {dateFilter && (
-                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setDateFilter('')}>
-                  Clear
+              <input type="date" className="ctrl-date" aria-label="Filter outward by date" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} />
+              {(dateFilter || search) && (
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setSearch(''); setDateFilter(''); }}>
+                  Reset Filters
                 </button>
               )}
             </div>
